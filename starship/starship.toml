@@ -1,0 +1,162 @@
+add_newline = false
+continuation_prompt = "[▸▹ ](dimmed #9B8AB4)"
+
+format = """$directory\
+$cmd_duration\
+$jobs\
+$sudo\
+$username\
+$character\
+$fill\
+$git_branch\
+$git_status\
+$git_metrics\
+$package\
+$nodejs\
+$python\
+$ruby\
+$rust\
+$swift\
+$golang\
+$java\
+$dotnet\
+$deno\
+$lua\
+$memory_usage\
+$time\
+$line_break\
+$character"""
+
+[fill]
+symbol = ' '
+
+[character]
+format = "$symbol "
+success_symbol = "[◎](bold italic #9B8AB4)"
+error_symbol = "[○](italic #564A94)"
+vimcmd_symbol = "[■](italic dimmed #9B8AB4)"
+vimcmd_replace_one_symbol = "[◌](italic dimmed #9B8AB4)"
+vimcmd_replace_symbol = "[□](italic dimmed #9B8AB4)"
+vimcmd_visual_symbol = "[▼](italic dimmed #9B8AB4)"
+
+[line_break]
+disabled = false
+
+[username]
+style_user = "#F2ECF8 bold italic"
+style_root = "#564A94 bold italic"
+format = "[⭘ $user]($style) "
+disabled = false
+
+[directory]
+home_symbol = "⌂"
+truncation_length = 2
+truncation_symbol = "□ "
+read_only = " ◈"
+use_os_path_sep = true
+style = "italic #F2ECF8"
+format = '[$path]($style)[$read_only]($read_only_style) '
+repo_root_style = 'bold #9B8AB4'
+repo_root_format = '[$repo_root]($repo_root_style)[$path]($style) [△](bold #564A94) '
+
+[cmd_duration]
+min_time = 0
+format = "[◄ $duration ](italic #9B8AB4)"
+
+[jobs]
+format = "[$symbol$number]($style) "
+style = "#F2ECF8"
+symbol = "[▶](#564A94 italic)"
+
+[time]
+disabled = false
+format = "[ $time ]($style)"
+time_format = "%R"
+style = "italic dimmed #9B8AB4"
+
+[git_branch]
+format = " [$symbol$branch(:$remote_branch)]($style)"
+symbol = "[△](bold italic #564A94) "
+style = "italic #564A94"
+truncation_symbol = "⋯"
+truncation_length = 11
+ignore_branches = ["main", "master"]
+only_attached = true
+
+[git_metrics]
+format = '([▴$added]($added_style))([▿$deleted]($deleted_style))'
+added_style = 'italic dimmed #9B8AB4'
+deleted_style = 'italic dimmed #564A94'
+ignore_submodules = true
+disabled = false
+
+[git_status]
+style = "bold italic #564A94"
+format = "([⎪$ahead_behind$staged$modified$untracked$renamed$deleted$conflicted$stashed⎥]($style))"
+conflicted = "[◪◦](italic #564A94)"
+ahead = "[▴│${count}│](italic #9B8AB4)"
+behind = "[▿│${count}│](italic #564A94)"
+diverged = "[◇ ▴${ahead_count}▿${behind_count}](italic #564A94)"
+untracked = "[◌◦](italic #9B8AB4)"
+stashed = "[◃◈](italic #F2ECF8)"
+modified = "[●◦](italic #9B8AB4)"
+staged = "[▪│${count}│](italic #564A94)"
+renamed = "[◎◦](italic #564A94)"
+deleted = "[✕](italic #564A94)"
+
+[nodejs]
+format = " [node](italic) [◫ ($version)](bold bright-green)"
+version_format = "${raw}"
+detect_files = ["package-lock.json", "yarn.lock", "package.json"]
+detect_folders = ["node_modules"]
+
+[python]
+format = " [py](italic) [${symbol}${version}]($style)"
+symbol = "[⌉](bold bright-blue)⌊ "
+version_format = "${raw}"
+style = "bold bright-yellow"
+
+[ruby]
+format = " [rb](italic) [${symbol}${version}]($style)"
+symbol = "◆ "
+version_format = "${raw}"
+style = "bold red"
+
+[rust]
+format = " [rs](italic) [$symbol$version]($style)"
+symbol = "⊃ "
+version_format = "${raw}"
+style = "bold red"
+
+[swift]
+format = " [sw](italic) [${symbol}${version}]($style)"
+symbol = "◁ "
+style = "bold bright-red"
+version_format = "${raw}"
+
+[golang]
+symbol = "∩ "
+format = " [go](italic) [$symbol($version)]($style)"
+style = "bold cyan"
+
+[java]
+symbol = "∪ "
+format = " [java](italic) [${symbol}(${version})]($style)"
+style = "bold red"
+
+[lua]
+format = " [lua](italic) [${symbol}${version}]($style)"
+symbol = "⨀ "
+style = "bold bright-yellow"
+version_format = "${raw}"
+
+[deno]
+format = " [deno](italic) [∫ $version](green bold)"
+version_format = "${raw}"
+
+[memory_usage]
+symbol = "▪▫▪ "
+format = " [mem](italic) [${ram}( ${swap})]($style)"
+style = "dimmed #9B8AB4"
+disabled = false
+threshold = 75
